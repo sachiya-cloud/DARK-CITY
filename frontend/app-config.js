@@ -11,5 +11,5 @@ window.DARK_CITY_CONFIG = {
     appId: "PASTE_FIREBASE_APP_ID"
   },
   // Example: https://api.yourdomain.com
-  API_BASE_URL: "https://YOUR-PHP-HOSTING-DOMAIN"
+  API_BASE_URL: "https://dark-city-5717e-default-rtdb.firebaseio.com/"
 };
