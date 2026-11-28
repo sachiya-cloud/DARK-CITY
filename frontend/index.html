@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d16">
+  <title>DARK CITY — MTA Roleplay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div id="toast" class="toast"></div>
+  <main class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">D</span><span>DARK<span class="brand-muted">CITY</span><small>MTA ROLEPLAY</small></span></a>
+      <div class="side-label">MAIN MENU</div>
+      <button class="nav active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+      <button class="nav" data-page="characters">♙ <span>Characters</span></button>
+      <div class="side-label">CITY SERVICES</div>
+      <button class="nav" data-page="spin">✦ <span>Gamecoin Spin</span></button>
+      <button class="nav" data-page="shop">▣ <span>Item Shop</span></button>
+      <button class="nav" data-page="rename">✎ <span>Name Change</span></button>
+      <div class="sidebar-bottom"><div class="server-pill"><i></i><span>SERVER PORTAL</span><b>ONLINE UI</b></div><button id="logoutBtn" class="logout">↪ <span>Sign out</span></button></div>
+    </aside>
+
+    <section class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">WELCOME TO THE CITY</div><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><div class="coin-chip">✦ <b id="headerCoins">—</b> <small>GC</small></div><div class="avatar" id="avatar">DC</div></div>
+      </header>
+
+      <section id="authView" class="auth-wrap">
+        <div class="auth-art"><div class="art-kicker">YOUR CITY. YOUR STORY.</div><div class="art-title">RULE THE<br><span>STREETS.</span></div><p>One account. Your characters. Your legacy.</p><div class="art-lines"></div></div>
+        <div class="auth-card">
+          <div class="auth-tabs"><button class="auth-tab active" data-auth="login">LOGIN</button><button class="auth-tab" data-auth="register">REGISTER</button></div>
+          <form id="loginForm" class="auth-form">
+            <h2>Welcome back</h2><p class="muted">Enter your account details to continue.</p>
+            <label>Email address<input id="loginEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+            <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+            <button class="primary full" type="submit">ENTER THE CITY <span>→</span></button>
+          </form>
+          <form id="registerForm" class="auth-form hidden">
+            <h2>Create account</h2><p class="muted">Join the Dark City community.</p>
+            <div class="form-grid"><label>Full name<input id="regName" required maxlength="60" placeholder="Your name"></label><label>Username<input id="regUsername" required minlength="3" maxlength="24" placeholder="Username"></label></div>
+            <label>Email address<input id="regEmail" type="email" required placeholder="you@example.com"></label>
+            <div class="form-grid"><label>Phone number<input id="regPhone" type="tel" required placeholder="+94 7X XXX XXXX"></label><label>Password<input id="regPassword" type="password" minlength="8" required placeholder="At least 8 characters"></label></div>
+            <label>Retype password<input id="regPassword2" type="password" minlength="8" required placeholder="Confirm password"></label>
+            <button class="primary full" type="submit">CREATE ACCOUNT <span>→</span></button>
+          </form>
+          <p class="auth-note">By continuing, you agree to follow the server rules.</p>
+        </div>
+      </section>
+
+      <section id="appView" class="hidden">
+        <div id="dashboardPage" class="page">
+          <div class="hero-card"><div class="hero-content"><div class="tag">LOS SANTOS • ROLEPLAY</div><h2>WELCOME TO<br><span>DARK CITY</span></h2><p>Your next chapter starts here. Manage your character and make your mark.</p><button class="primary" data-goto="characters">CHOOSE CHARACTER <span>→</span></button></div><div class="hero-orb">DC</div><div class="hero-grid"></div></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon">✦</div><span>GAMECOINS</span><strong id="dashCoins">—</strong><small>Your available balance</small></article>
+            <article class="stat-card"><div class="stat-icon">♙</div><span>SELECTED CHARACTER</span><strong class="stat-name" id="dashCharacter">Not selected</strong><small>Your active identity</small></article>
+            <article class="stat-card"><div class="stat-icon">⌁</div><span>ACCOUNT</span><strong class="stat-name" id="dashUsername">—</strong><small>Dark City member</small></article>
+          </div>
+          <div class="section-head"><div><div class="eyebrow">QUICK ACCESS</div><h2>City services</h2></div></div>
+          <div class="quick-grid"><button class="quick-card" data-goto="spin"><span>✦</span><b>Gamecoin Spin</b><small>Try your luck</small><em>→</em></button><button class="quick-card" data-goto="shop"><span>▣</span><b>Item Shop</b><small>Gear up for the city</small><em>→</em></button><button class="quick-card" data-goto="rename"><span>✎</span><b>Name Change</b><small>Change your identity</small><em>→</em></button></div>
+        </div>
+
+        <div id="charactersPage" class="page hidden">
+          <div class="section-head"><div><div class="eyebrow">YOUR IDENTITIES</div><h2>Select a character</h2></div></div>
+          <div id="characterNotice" class="notice">Connect the PHP API and configure your Owl database mapping to load live MTA characters. Website accounts and MTA game accounts are separate until the server schema is connected.</div>
+          <div id="characterList" class="character-grid"><div class="empty-card"><span>♙</span><b>No live characters loaded</b><small>Backend configuration is required.</small></div></div>
+        </div>
+
+        <div id="spinPage" class="page hidden">
+          <div class="feature-panel"><div class="eyebrow">LUCK IS CALLING</div><h2>GAMECOIN <span>SPIN</span></h2><p>Spin rewards will be enabled when the gamecoin and reward tables are connected to your Owl database.</p><div class="spin-wheel">✦</div><button class="primary" id="spinBtn">SPIN THE WHEEL</button><small class="muted">Demo screen — no coins are charged.</small></div>
+        </div>
+
+        <div id="shopPage" class="page hidden">
+          <div class="section-head"><div><div class="eyebrow">EQUIP YOURSELF</div><h2>City item shop</h2></div><div class="coin-chip">✦ <b id="shopCoins">—</b> <small>GC</small></div></div>
+          <div class="shop-grid" id="shopGrid"></div>
+          <div class="notice">Items are shown as a catalogue preview. Purchases are disabled until the exact Owl inventory tables and item IDs are configured and tested.</div>
+        </div>
+
+        <div id="renamePage" class="page hidden">
+          <div class="rename-card"><div class="eyebrow">A NEW IDENTITY</div><h2>Character <span>name change</span></h2><p>Change the selected character's name for <b>250 GameCoins</b>.</p><div class="price-line"><span>Service fee</span><strong>✦ 250 GC</strong></div><label>New character name<input id="newCharacterName" maxlength="32" placeholder="Firstname_Lastname"></label><button class="primary full" id="renameBtn">REQUEST NAME CHANGE <span>→</span></button><small class="muted">Disabled until live character and wallet integration is configured.</small></div>
+        </div>
+      </section>
+      <footer>© 2026 DARK CITY ROLEPLAY <span>BUILT FOR THE CITY</span></footer>
+    </section>
+  </main>
+  <script src="app-config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
